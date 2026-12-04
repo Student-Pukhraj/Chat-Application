@@ -9,9 +9,12 @@ A responsive, mock-first chat application frontend built with React, TypeScript,
 - Desktop, tablet, and mobile navigation
 - Message history and local mock message sending
 - Contacts, profile, notifications, and settings foundations
-- Light and dark theme support
+- Light, dark, and system themes with preset and custom accent colors
+- Mock platform admin dashboard at `/admin` with tenant summaries, search, filters, and status controls
 - Loading, error, and empty states
 - Feature-oriented architecture with replaceable mock/API service boundaries
+
+The admin dashboard uses sample data and local UI state only. It does not administer real tenants, subscriptions, or backend services and is not protected by an authorization system yet.
 
 ## Commands
 
@@ -31,7 +34,7 @@ Copy `.env.example` to `.env.local` and adjust values as backend services become
 
 - `src/app/` contains routing, providers, and application layout infrastructure.
 - `src/components/` contains reusable UI and cross-feature components.
-- `src/features/` contains independent feature modules for auth, chat, conversations, contacts, profile, notifications, and settings.
+- `src/features/` contains independent feature modules for auth, chat, conversations, contacts, profile, notifications, settings, and admin.
 - `src/services/api/` contains the centralized Axios client, API configuration, and typed error handling.
 - `src/services/realtime/` contains only a future real-time interface; no connection is implemented.
 
@@ -47,16 +50,14 @@ These documents describe the mock frontend boundaries and are intended for front
 
 ## Branch Workflow
 
-- `master`: stable, production-oriented code.
-- `devel`: integration branch for reviewed development work.
-- `feat/<feature-name>`: individual feature branches.
+This frontend repository currently uses `master` as its single working and stable branch. The frontend and Java backend are maintained in separate repositories.
 
-For a feature branch:
+Work directly on `master` for routine frontend changes. For an isolated or higher-risk change, a temporary feature branch is optional:
 
 ```bash
-git switch devel
-git pull origin devel
+git switch master
+git pull origin master
 git switch -c feat/<feature-name>
 ```
 
-Complete changes should be validated, pushed, reviewed through a pull request into `devel`, and promoted to `master` after integration testing.
+After validation, merge the feature branch back into `master` and push. Coordinate backend-dependent work with the backend repository through agreed API contracts; do not create permanent `frontend` or `backend` branches.
